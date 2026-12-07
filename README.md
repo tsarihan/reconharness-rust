@@ -108,6 +108,21 @@ not documentation:
 - Requests are scope-locked to the target host; the only off-host access is
   read-only inspection of a source repository the target itself advertises, if any.
 
+## Operator Edition (Preview)
+
+An operator web interface (**Recon Harness Plus**, private) builds on the
+Python version of this CLI engine with live safety-governor controls, fault
+injection, provenance tracking, and scale simulation:
+
+### Overview & Independent Safety Governor
+![Recon Harness Operator Overview](docs/images/operator-overview.png)
+
+### Policy Enforcement & Action Frontier
+![Plan and Frontier — Write Probes Rejected](docs/images/operator-plan-frontier.png)
+
+### Scale Bottleneck Simulation (500 Targets)
+![500-Target Scheduler Simulation](docs/images/operator-scale-sim.png)
+
 ## Tests
 
 ```bash
