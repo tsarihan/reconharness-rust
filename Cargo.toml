@@ -1,0 +1,29 @@
+[package]
+name = "reconharness"
+version = "1.0.0"
+edition = "2021"
+description = "Evidence-driven autonomous API reconnaissance harness (recon only)"
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "recon-harness"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+encoding_rs = "0.8"
+fancy-regex = "0.14"
+httpdate = "1"
+indexmap = { version = "2", features = ["serde"] }
+regex = "1"
+reqwest = { version = "0.12", features = ["blocking", "json", "gzip"] }
+scraper = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+sha2 = "0.10"
+
+[profile.release]
+lto = true
+strip = true
