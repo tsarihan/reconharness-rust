@@ -1,0 +1,27 @@
+# Fails a pull request until its description shows that its author accepts
+# the contributor terms in CONTRIBUTING.md.
+name: Contributor agreement
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+# The check reads only the pull request description. It needs no permissions
+# and no secrets.
+permissions: {}
+
+jobs:
+  contributor-agreement:
+    name: contributor-agreement
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the pull request accepts the contributor terms
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s\n' "$PR_BODY" | grep -qiF -- '- [x] I have read the contributor terms in CONTRIBUTING.md and I agree to them.'; then
+            echo "The pull request shows that its author accepts the contributor terms."
+          else
+            echo "The description of the pull request does not show that its author accepts the contributor terms in CONTRIBUTING.md."
+            exit 1
+          fi
